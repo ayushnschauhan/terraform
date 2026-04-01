@@ -1,0 +1,57 @@
+1.system prep
+clear
+sudo apt-get update
+🔹 2. Install Terraform
+wget -O - https://apt.releases.hashicorp.com/gpg | \
+sudo gpg --dearmor -o /usr/share/keyrings/hashicorp-archive-keyring.gpg
+
+echo "deb [arch=$(dpkg --print-architecture) \
+signed-by=/usr/share/keyrings/hashicorp-archive-keyring.gpg] \
+https://apt.releases.hashicorp.com \
+$(grep -oP '(?<=UBUNTU_CODENAME=).*' /etc/os-release || lsb_release -cs) main" | \
+sudo tee /etc/apt/sources.list.d/hashicorp.list
+
+sudo apt update
+sudo apt install terraform -y
+
+terraform --version
+🔹 3. Create Terraform Project
+mkdir terraform-practice
+cd terraform-practice
+ls
+🔹 4. Create & Edit Terraform Files
+vim main.tf
+vim terraform.tf
+vim s3.tf
+vim ec2.tf
+🔹 5. Initialize Terraform
+terraform init
+🔹 6. Run Terraform Workflow
+terraform plan
+terraform apply
+(Optional for fast practice)
+
+terraform apply -auto-approve
+🔹 7. Check Files
+ls
+ls -a
+cat devops.txt
+🔹 8. Install AWS CLI
+sudo apt-get install unzip -y
+unzip awscliv2.zip
+sudo ./aws/install
+aws --version
+🔹 9. Configure AWS
+aws configure
+🔹 10. Test AWS Connection
+aws s3 ls
+🔹 11. Fix / Delete Wrong Files
+rm s3,tf
+rm -rf <wrong-file-name>
+🔹 12. Navigate Directories
+cd terraform-practice
+cd ..
+🧠 Pro Version (Add These Now)
+terraform fmt
+terraform validate
+terraform destroy
